@@ -7,6 +7,20 @@ resources:
       tags:
         aidevkit_project: ai-dev-kit
 
+      # Καθημερινά στις 06:00 ώρα Αθήνας. Paused εκτός production
+      # (ελέγχεται από το var.schedule_pause_status, βλ. databricks.yml).
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Europe/Athens
+        pause_status: ${var.schedule_pause_status}
+
+      # Job-level parameters: περνάνε αυτόματα ως widgets στο notebook task
+      parameters:
+        - name: run_date
+          default: "{{job.start_time.iso_date}}"
+        - name: value
+          default: "10"
+
       # Serverless environment: εγκαθιστά το wheel του my_adb_prj
       environments:
         - environment_key: default
