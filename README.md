@@ -19,7 +19,7 @@ databricks bundle deploy   -t dev --profile my-own-dev
 databricks bundle run my_adb_prj_job -t dev --profile my-own-dev
 ```
 
-Στο `dev` (development mode) τα resources παίρνουν prefix `[dev <user>]` και τα schedules είναι paused.
+Στο `dev` (development mode) τα resources παίρνουν prefix `[dev <user>]` και τα schedules είναι paused. Το ημερήσιο schedule του `my_adb_prj_job` (06:00 Europe/Athens) είναι `PAUSED` by default και γίνεται `UNPAUSED` μόνο στο `prd`, μέσω του variable `schedule_pause_status`.
 
 ## Deploy σε prd
 
