@@ -1,0 +1,16 @@
+bundle:
+  name: my_adb_prj
+
+include:
+  - resources/*.yml
+
+artifacts:
+  my_adb_prj:
+    type: whl
+    build: uv build --wheel
+    path: .
+
+targets:
+  dev:
+    mode: development
+    default: true
